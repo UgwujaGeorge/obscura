@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --obscura-bg: #050505;
+  --obscura-panel: #0b0b0d;
+  --obscura-panel-2: #121217;
+  --obscura-line: #2b2b34;
+  --obscura-text: #f4f1ff;
+  --obscura-muted: #9d98ad;
+  --obscura-dim: #676171;
+  --obscura-purple: #9345ff;
+  --obscura-cyan: #42b8ff;
+  --obscura-lime: #68ff9e;
+  --obscura-amber: #f6c85f;
+  --obscura-red: #ff526f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(180deg, #050505 0%, #08070b 46%, #050505 100%);
+  background-size: 76px 76px, 76px 76px, auto;
+  color: var(--obscura-text);
+  font-family:
+    "Space Grotesk",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease,
+    opacity 150ms ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.font-mono {
+  font-family:
+    "IBM Plex Mono",
+    ui-monospace,
+    SFMono-Regular,
+    monospace;
+}
+
+.umbra-panel {
+  border: 1px solid var(--obscura-line);
+  background:
+    linear-gradient(180deg, rgba(18, 18, 23, 0.94), rgba(8, 8, 10, 0.98)),
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(255, 255, 255, 0.025) 17px 18px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
+.umbra-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(147, 69, 255, 0.72);
+  box-shadow: 0 0 0 1px rgba(147, 69, 255, 0.28), 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+.obscura-grid {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.protocol-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(147, 69, 255, 0.9);
+  background: rgba(147, 69, 255, 0.13);
+  color: #d7c3ff;
+  padding: 0.5rem 0.75rem;
+  font-family:
+    "IBM Plex Mono",
+    ui-monospace,
+    monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.data-cell {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  padding: 1rem;
+}
+
+.action-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(147, 69, 255, 0.95);
+  background: linear-gradient(135deg, #7f35ff, #a64dff);
+  color: #07050a;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.action-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--obscura-text);
+  text-transform: uppercase;
+}
+
+.obscura-input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.95rem 1rem;
+  color: var(--obscura-text);
+  outline: none;
+}
+
+.obscura-input:focus {
+  border-color: rgba(147, 69, 255, 0.88);
+  box-shadow: 0 0 0 1px rgba(147, 69, 255, 0.35);
+}
+
+.scanline {
+  position: relative;
+}
+
+.scanline::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035) 0,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.24;
+}
+
+.wallet-adapter-modal-wrapper {
+  background-color: var(--obscura-panel) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0.25rem !important;
+}
+
+.wallet-adapter-modal-button-close {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.wallet-adapter-button,
+.wallet-adapter-modal-title {
+  font-family: inherit !important;
+}
+
+.wallet-adapter-modal-title {
+  color: var(--obscura-text) !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border-radius: 0.25rem !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}

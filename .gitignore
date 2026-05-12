@@ -1,0 +1,39 @@
+.anchor/
+.DS_Store
+target/
+**/*.rs.bk
+node_modules/
+test-ledger
+.yarn/
+encrypted-ixs/arcis_temp_target
+build/
+dist/
+.next/
+encrypted-ixs/src/main.rs
+artifacts/
+.cache/
+
+# Environment and logs
+.env
+.env.local
+.env.*.local
+*.log
+
+# Local deployment and key material
+mock_usdc_mint.json
+id.json
+*-keypair.json
+authority*.json
+*.pem
+*.key
+
+# Local tool state
+.vercel/
+app/.next/
+
+# Internal planning/build documents
+*_BUILD_GUIDE.md
+OBSCURA_README.md
+CHANGELOG.md
+DESIGN.md
+arcium_documentation.pdf
